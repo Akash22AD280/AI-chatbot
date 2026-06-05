@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.10.0/highlight.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/uuid/9.0.1/uuidv4.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <div class="brand">
+        <div class="brand-badge">AI</div>
+        <div>
+          <h1>AI Chatbot</h1>
+          <p>Multi-provider assistant studio</p>
+        </div>
+      </div>
+
+      <div class="sidebar-actions">
+        <button id="newChatBtn" class="btn primary">+ New Chat</button>
+        <button id="toggleThemeBtn" class="btn ghost">Toggle Theme</button>
+      </div>
+
+      <div class="field">
+        <label for="providerSelect">Provider</label>
+        <select id="providerSelect">
+          <option value="openai">OpenAI</option>
+          <option value="gemini">Google Gemini</option>
+          <option value="xai">Grok / xAI</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="modelInput">Model</label>
+        <input id="modelInput" list="modelOptions" placeholder="Choose or type a model" />
+        <datalist id="modelOptions">
+          <option value="gpt-4o-mini"></option>
+          <option value="gpt-4o"></option>
+          <option value="gpt-5-mini"></option>
+          <option value="gemini-3.5-flash"></option>
+          <option value="gemini-3.1-flash-lite"></option>
+          <option value="grok-4"></option>
+          <option value="grok-3"></option>
+        </datalist>
+      </div>
+
+      <div class="field">
+        <label for="apiKeyInput">API Key</label>
+        <div class="input-with-button">
+          <input id="apiKeyInput" type="password" placeholder="Paste your key here" />
+          <input type="checkbox" id="saveKeyCheck" checked />
+          <button id="toggleKeyBtn" class="mini-btn" title="Show / hide key">👁</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="languageSelect">Language</label>
+        <select id="languageSelect">
+          <option value="Auto">Auto</option>
+          <option value="English">English</option>
+          <option value="Tamil">Tamil</option>
+          <option value="Hindi">Hindi</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="systemPrompt">System Prompt</label>
+        <textarea id="systemPrompt" rows="4" placeholder="Set the assistant personality, rules, and style."></textarea>
+      </div>
+
+      <div class="field">
+        <label>Chats</label>
+        <input id="searchChatsInput" type="search" placeholder="Search chats" />
+      </div>
+
+      <div id="chatList" class="chat-list"></div>
+
+      <div class="sidebar-footer">
+        <button id="exportTxtBtn" class="btn subtle">Export TXT</button>
+        <button id="exportPdfBtn" class="btn subtle">Export PDF</button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar glass">
+        <div>
+          <h2 id="chatTitle">Untitled Chat</h2>
+          <p id="statusText">Ready</p>
+        </div>
+        <div class="topbar-right">
+          <button id="stopBtn" class="btn danger" disabled>Stop</button>
+          <button id="compareBtn" class="btn ghost" title="Compare mode">Compare</button>
+        </div>
+      </header>
+
+      <section id="chatContainer" class="chat-container glass">
+        <div id="messages" class="messages"></div>
+
+        <div id="typingIndicator" class="typing hidden">
+          <span></span><span></span><span></span>
+        </div>
+      </section>
+
+      <footer class="composer glass">
+        <div class="composer-toolbar">
+          <label class="attach-btn btn ghost">
+            + 
+            <input id="fileInput" type="file" multiple accept=".txt,.md,.csv,.json,.pdf,.log,.xml,.yaml,.yml,text/plain,application/pdf,application/json,text/csv" hidden />
+          </label>
+          <button id="micBtn" class="btn ghost" title="Voice input">🎤</button>
+          <button id="regenerateBtn" class="btn ghost">Regenerate</button>
+          <button id="clearAttachmentsBtn" class="btn subtle">Clear</button>
+        </div>
+
+        <div id="attachmentsArea" class="attachments"></div>
+
+        <div class="composer-row">
+          <textarea id="messageInput" rows="1" placeholder="Message AI Chatbot..." ></textarea>
+          <button id="sendBtn" class="btn primary send-btn">Send</button>
+        </div>
+
+        <div class="composer-meta">
+          <span id="tokenUsage">Tokens: —</span>
+          <span id="executionTime">Time: —</span>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
